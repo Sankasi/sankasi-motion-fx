@@ -1,0 +1,214 @@
+[workspace]
+resolver = "3"
+members = ["crates/bitstream", "crates/cfb", "crates/codecs", "crates/color", "crates/dng", "crates/frame", "crates/geom", "crates/interchange", "crates/isobmff", "crates/matroska", "crates/media", "crates/project", "crates/testkit", "crates/time"]
+default-members = ["crates/*", "apps/*", "xtask"]
+
+[workspace.package]
+version = "0.21.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+repository = "https://github.com/Sankasi/sankasi-motion-fx"
+
+[workspace.dependencies]
+craft-preview-policy = { path = "../craft-libs-cdc0c31a0/crates/preview-policy" }
+craft-psd = { path = "../craft-libs-cdc0c31a0/crates/psd", version = "0.1.0" }
+# Shared bounded classic TIFF directory traversal.
+craft-tiff = { path = "../craft-libs-cdc0c31a0/crates/tiff", version = "0.1.0" }
+# The YCbCr codec for stills; the same craft-tiff revision that DNG and craft-raw use.
+craft-tiff-ycbcr = { path = "../craft-libs-cdc0c31a0/crates/tiff", package = "craft-tiff", version = "0.1.0" }
+# internal
+filmcraft-time = { path = "crates/time" }
+filmcraft-geom = { path = "crates/geom" }
+filmcraft-color = { path = "crates/color" }
+filmcraft-bitstream = { path = "crates/bitstream" }
+filmcraft-isobmff = { path = "crates/isobmff" }
+filmcraft-matroska = { path = "crates/matroska" }
+filmcraft-cfb = { path = "crates/cfb" }
+filmcraft-dng = { path = "crates/dng" }
+filmcraft-audio-dsp = { path = "crates/audio-dsp" }
+filmcraft-frame = { path = "crates/frame" }
+filmcraft-media = { path = "crates/media" }
+filmcraft-codecs = { path = "crates/codecs" }
+filmcraft-project = { path = "crates/project" }
+filmcraft-edit = { path = "crates/edit" }
+filmcraft-interchange = { path = "crates/interchange" }
+filmcraft-text = { path = "crates/text" }
+filmcraft-captions = { path = "crates/captions" }
+filmcraft-tts = { path = "crates/tts" }
+filmcraft-tts-text = { path = "crates/tts-text" }
+filmcraft-render = { path = "crates/render" }
+filmcraft-gpu = { path = "crates/gpu" }
+filmcraft-scopes = { path = "crates/scopes" }
+filmcraft-export = { path = "crates/export" }
+filmcraft-format = { path = "crates/format" }
+filmcraft-engine = { path = "crates/engine" }
+filmcraft-ui-egui = { path = "crates/ui-egui" }
+filmcraft-automation = { path = "crates/automation" }
+filmcraft-platform = { path = "crates/platform" }
+filmcraft-testkit = { path = "crates/testkit" }
+
+# foundation
+thiserror = "2"
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+url = "2.5.8"
+log = "0.4"
+# All date/time conversion goes through chrono (no hand-rolled calendar code beyond the 400-year range extension; AGENTS.md).
+chrono = { version = "0.4.45", default-features = false, features = ["std"] }
+rayon = "1"
+exr = { version = "1.74", default-features = false, features = ["rayon"] }
+proptest = "1"
+roxmltree = "0.21"
+# Shared OpenEXR ZIP chunk compression and inflation.
+craft-exr = { path = "../craft-libs-cdc0c31a0/crates/exr", version = "0.1.0" }
+# DPX still reader, on the same commit as craft-media.
+craft-dpx = { path = "../craft-libs-cdc0c31a0/crates/dpx", version = "0.1.0" }
+# Shared YUV4MPEG2 parser and frame index.
+craft-font-catalog = { path = "../craft-libs-cdc0c31a0/crates/font-catalog", version = "0.1.0", default-features = false }
+craft-fonts-build = { path = "../craft-libs-cdc0c31a0/crates/fonts-build", version = "0.1.0" }
+craft-y4m = { path = "../craft-libs-cdc0c31a0/crates/y4m", version = "0.1.0" }
+# Shared lossless JPEG decoding for DNG.
+craft-raw = { path = "../craft-libs-cdc0c31a0/crates/raw", version = "0.1.0", default-features = false }
+# Shared Radiance HDR reader with bounded direct RGBA output.
+craft-hdr = { path = "../craft-libs-cdc0c31a0/crates/hdr", version = "0.1.0" }
+craft-tga = { path = "../craft-libs-cdc0c31a0/crates/tga", version = "0.1.0" }
+craft-sniff = { path = "../craft-libs-cdc0c31a0/crates/sniff", version = "0.1.0" }
+craft-doc = { path = "../craft-libs-cdc0c31a0/crates/doc", version = "0.1.0" }
+craft-cms = { path = "../craft-libs-cdc0c31a0/crates/cms", version = "0.1.0" }
+craft-image-codecs = { path = "../craft-libs-cdc0c31a0/crates/image-codecs", version = "0.1.0", default-features = false }
+# Shared OMF Bento container; its object model stays in FilmCraft.
+craft-aaf = { path = "../craft-libs-cdc0c31a0/crates/aaf", version = "0.1.0" }
+craft-cfb = { path = "../craft-libs-cdc0c31a0/crates/cfb", version = "0.1.0" }
+craft-docpath = { path = "../craft-libs-cdc0c31a0/crates/docpath", version = "0.1.0" }
+# Transcript export: Word documents, and the package of Hangul ones.
+craft-xml = { path = "../craft-libs-cdc0c31a0/crates/xml", version = "0.1.0" }
+craft-zip = { path = "../craft-libs-cdc0c31a0/crates/zip", version = "0.1.0" }
+# The audio codecs (AAC, AC-3, FLAC, MP1/MP2, Opus) and the containers come from craft-libs. Both
+# are on one commit, so the types they share (CodecParams, ByteSource) are the same.
+craft-media = { path = "../craft-libs-cdc0c31a0/crates/media", version = "0.1.0", default-features = false }
+craft-media-source = { path = "../craft-libs-cdc0c31a0/crates/media-source", version = "0.1.0" }
+craft-audio = { path = "../craft-libs-cdc0c31a0/crates/audio", version = "0.1.0", default-features = false, features = ["aac-decode", "aac-encode", "rayon", "ac3-decode", "mpa-decode", "mp3-decode", "decode-native", "symphonia", "opus-decode", "flac-decode", "flac-encode", "mp3-encode"] }
+# The video codecs (including H.264 encode, APV encode, ProRes, DNxHD / DNxHR and decoders), on the same commit as craft-media.
+craft-video = { path = "../craft-libs-cdc0c31a0/crates/video", version = "0.1.0", features = ["h264-decode", "h264-encode", "hevc-decode", "vp9-decode", "av1-decode", "vp8-decode", "mpeg2", "apv", "prores", "dnx", "threads"] }
+# Exact time, EDL / ALE and the interchange report; serde for the project file's time fields.
+craft-timeline = { path = "../craft-libs-cdc0c31a0/crates/timeline", version = "0.1.0" }
+craft-time = { path = "../craft-libs-cdc0c31a0/crates/time", version = "0.1.0" }
+# Premiere project reader, onto craft-timeline's shared project.
+craft-prproj = { path = "../craft-libs-cdc0c31a0/crates/prproj", version = "0.1.0" }
+# Speech-to-text (Whisper transcription, the model catalogue and its consent-gated downloads).
+craft-color = { path = "../craft-libs-cdc0c31a0/crates/color", version = "0.1.0" }
+# The HLG → SDR conversion (the BT.2100 OOTF at an SDR display's system gamma) and its reference values.
+craft-color-transform = { path = "../craft-libs-cdc0c31a0/crates/color-transform", version = "0.1.0" }
+
+# ui
+# Shared frontend components; keep this dependency above the engine boundary.
+craft-ui = { path = "../craft-libs-cdc0c31a0/crates/ui", version = "0.1.0" }
+craft-behavior = { path = "../craft-libs-cdc0c31a0/crates/behavior" }
+craft-theme = { path = "../craft-libs-cdc0c31a0/crates/theme" }
+# egui 0.37: bundled fonts are opt-in, and the monochrome symbol/emoji faces moved to their own
+# feature. FilmCraft paints ✔ ✓ ✖ ⚡ ⚠ ⚙ ♪ ☑ in panel chrome, so both features are part of the
+# production font policy (system_fonts stays off).
+egui = { version = "0.37", features = ["default_fonts", "monochrome_emoji_fonts"] }
+# Resizable table columns (About ▸ Contributors / Models); no image loaders.
+egui_extras = { version = "0.37", default-features = false }
+eframe = { version = "0.37", default-features = false }
+egui_kittest = "0.37"
+# craft-update: app-specific pretend versions apply to startup and manual checks.
+craft-update = { path = "../craft-libs-cdc0c31a0/crates/update", version = "=0.1.0", features = ["ui"] }
+rfd = "0.17"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+cognitive_complexity = "deny"
+too_many_arguments = "deny"
+wildcard_imports = "deny"
+dbg_macro = "warn"
+todo = "warn"
+needless_range_loop = "allow"
+type_complexity = "allow"
+
+# Line tables keep file and line in panics and backtraces at a fraction of full debug info's size;
+# dependencies need none.
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+# Codec hot loops: debug-build tests (RFC/oracle vectors) are minutes slower below opt-level 3.
+[profile.dev.package.filmcraft-dng]
+opt-level = 3
+
+[profile.dev.package.craft-audio]
+opt-level = 3
+
+[profile.dev.package.craft-video]
+opt-level = 3
+
+# Audio effects: realtime-factor tests and long convolution / spectral runs.
+[profile.dev.package.filmcraft-audio-dsp]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+# Keep the complete egui family and native event bridge on reviewed fork commits.
+[patch.crates-io]
+# BEGIN port-kit framework overrides
+krilla = { git = "https://github.com/storytold/craft-libs", rev = "cdc0c31a0585ae0f2d9fe5b9409499134720c44f" }
+hayro = { git = "https://github.com/storytold/craft-libs", rev = "cdc0c31a0585ae0f2d9fe5b9409499134720c44f" }
+hayro-interpret = { git = "https://github.com/storytold/craft-libs", rev = "cdc0c31a0585ae0f2d9fe5b9409499134720c44f" }
+hayro-syntax = { path = "../craft-libs-cdc0c31a0/vendor/hayro-syntax" }
+hayro-jbig2 = { path = "../craft-libs-cdc0c31a0/vendor/hayro-jbig2" }
+linesweeper = { path = "../craft-libs-cdc0c31a0/vendor/linesweeper" }
+vello_cpu = { git = "https://github.com/storytold/craft-libs", rev = "cdc0c31a0585ae0f2d9fe5b9409499134720c44f" }
+ecolor = { path = "../egui/crates/ecolor" }
+emath = { path = "../egui/crates/emath" }
+epaint = { path = "../egui/crates/epaint" }
+epaint_default_fonts = { path = "../egui/crates/epaint_default_fonts" }
+egui = { path = "../egui/crates/egui" }
+egui-winit = { path = "../egui/crates/egui-winit" }
+egui-wgpu = { path = "../egui/crates/egui-wgpu" }
+egui_glow = { path = "../egui/crates/egui_glow" }
+egui_extras = { path = "../egui/crates/egui_extras" }
+egui_kittest = { path = "../egui/crates/egui_kittest" }
+eframe = { path = "../egui/crates/eframe" }
+egui_inspection = { path = "../egui/crates/egui_inspection" }
+winit = { path = "../winit" }
+# END port-kit framework overrides
+# port-kit overridden: ecolor = { git = "https://github.com/storytold/egui.git", rev = "3825167ffcd80f99c1c72993f084d7cd86c50ba9" }
+# port-kit overridden: emath = { git = "https://github.com/storytold/egui.git", rev = "3825167ffcd80f99c1c72993f084d7cd86c50ba9" }
+# port-kit overridden: epaint = { git = "https://github.com/storytold/egui.git", rev = "3825167ffcd80f99c1c72993f084d7cd86c50ba9" }
+# port-kit overridden: epaint_default_fonts = { git = "https://github.com/storytold/egui.git", rev = "3825167ffcd80f99c1c72993f084d7cd86c50ba9" }
+# port-kit overridden: egui = { git = "https://github.com/storytold/egui.git", rev = "3825167ffcd80f99c1c72993f084d7cd86c50ba9" }
+# port-kit overridden: egui-winit = { git = "https://github.com/storytold/egui.git", rev = "3825167ffcd80f99c1c72993f084d7cd86c50ba9" }
+# port-kit overridden: egui-wgpu = { git = "https://github.com/storytold/egui.git", rev = "3825167ffcd80f99c1c72993f084d7cd86c50ba9" }
+# port-kit overridden: egui_glow = { git = "https://github.com/storytold/egui.git", rev = "3825167ffcd80f99c1c72993f084d7cd86c50ba9" }
+# port-kit overridden: egui_extras = { git = "https://github.com/storytold/egui.git", rev = "3825167ffcd80f99c1c72993f084d7cd86c50ba9" }
+# port-kit overridden: egui_kittest = { git = "https://github.com/storytold/egui.git", rev = "3825167ffcd80f99c1c72993f084d7cd86c50ba9" }
+# port-kit overridden: egui_system_font_provider = { git = "https://github.com/storytold/egui.git", rev = "3825167ffcd80f99c1c72993f084d7cd86c50ba9" }
+# port-kit overridden: eframe = { git = "https://github.com/storytold/egui.git", rev = "3825167ffcd80f99c1c72993f084d7cd86c50ba9" }
+# port-kit overridden: egui_demo_lib = { git = "https://github.com/storytold/egui.git", rev = "3825167ffcd80f99c1c72993f084d7cd86c50ba9" }
+# port-kit overridden: egui_inspection = { git = "https://github.com/storytold/egui.git", rev = "3825167ffcd80f99c1c72993f084d7cd86c50ba9" }
+# port-kit overridden: winit = { git = "https://github.com/storytold/winit.git", rev = "60d49bec0ab21a0f085dd0f89587771d42fdeda4" }
+
+# cl's app mode (craft-libs docs/development.md, "App workspaces"): every command selects these packages,
+# so egui, eframe and the craft crates resolve to one feature set and build once per target dir.
+[workspace.metadata.cl]
+selection = ["filmcraft", "filmcraft-audio-dsp", "filmcraft-automation", "filmcraft-bitstream", "filmcraft-captions", "filmcraft-cfb", "filmcraft-cli", "filmcraft-codecs", "filmcraft-color", "filmcraft-dng", "filmcraft-edit", "filmcraft-engine", "filmcraft-export", "filmcraft-format", "filmcraft-frame", "filmcraft-geom", "filmcraft-golden", "filmcraft-gpu", "filmcraft-interchange", "filmcraft-isobmff", "filmcraft-matroska", "filmcraft-media", "filmcraft-platform", "filmcraft-project", "filmcraft-render", "filmcraft-scopes", "filmcraft-testkit", "filmcraft-text", "filmcraft-time", "filmcraft-tts", "filmcraft-tts-text", "filmcraft-ui-egui", "filmcraft-web"]
+tracked = ["egui", "eframe", "craft-ui", "craft-update", "craft-i18n", "craft-media", "craft-audio", "craft-video", "craft-timeline"]
+# Build scripts track these (the app's Windows resources, the fonts directory): a value in one command and
+# not the next rebuilds everything above them.
+unset_env = ["FILMCRAFT_REQUIRE_WINRES", "CRAFT_FONTS_REQUIRED"]
+# cargo test runs each test on a 2 MiB thread; CI runs every test in its own process under nextest,
+# whose main thread has 8 MiB. The UI integration tests need the same.
+set_env = { RUST_MIN_STACK = "8388608" }
+
+# BEGIN port-kit framework patch
+# END port-kit framework patch
