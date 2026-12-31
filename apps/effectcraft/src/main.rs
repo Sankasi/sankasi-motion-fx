@@ -1060,13 +1060,13 @@ mod tests {
         assert_eq!(parse_env(&[], Ok("9000".into())).unwrap().map(|a| a.control_port), Some(Some(9000)));
     }
 
-    /// An app started for an agent (`--control` or `EFFECTCRAFT_CONTROL_PORT`) doesn't check for
-    /// updates at start, so no modal update prompt blocks the run; a normal launch still does.
+    /// No startup update check, agent or not: Sankasi ships no updater (rule 3), so the
+    /// check is off for every launch; Help ▸ Check for Updates still works.
     #[test]
-    fn agent_runs_skip_the_startup_update_check() {
+    fn startup_update_check_is_off() {
         let port = |args: &[&str], env| parse_env(args, env).unwrap().unwrap_or_default().control_port;
-        assert!(super::startup_update_check(port(&[], Err(VarError::NotPresent))));
-        assert!(super::startup_update_check(port(&[], Ok(String::new()))));
+        assert!(!super::startup_update_check(port(&[], Err(VarError::NotPresent))));
+        assert!(!super::startup_update_check(port(&[], Ok(String::new()))));
         assert!(!super::startup_update_check(port(&["--control", "9877"], Err(VarError::NotPresent))));
         assert!(!super::startup_update_check(port(&["--control=9877"], Err(VarError::NotPresent))));
         assert!(!super::startup_update_check(port(&[], Ok("9877".into()))));
