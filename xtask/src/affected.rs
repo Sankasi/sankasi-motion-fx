@@ -582,16 +582,16 @@ mod tests {
         assert_eq!(full_ci_reason(".github/workflows/release.yml"), None);
     }
 
-    /// ci.yml's `full-gate` paths decide which pull requests run the sharded full gate: the paths
+    /// ci.yml's `push` paths decide which pushes run the full gate: the paths
     /// for which `--affected` falls back to the full CI, and each workspace member's manifest (the
     /// root Cargo.toml's `members` globs), whose edits unify features across the workspace.
     #[test]
     fn ci_full_gate_paths_match_full_ci_paths() {
         let ci = include_str!("../../.github/workflows/ci.yml");
-        let job = ci.split_once("\n  full-gate:\n").expect("ci.yml has a full-gate job").1;
-        let block = job.split_once("      paths: |\n").expect("full-gate has a paths block").1;
+        let push = ci.split_once("\n  push:\n").expect("ci.yml has a push trigger").1;
+        let block = push.split_once("    paths: |\n").expect("push has a paths block").1;
         let listed: BTreeSet<String> =
-            block.lines().take_while(|l| l.starts_with("        ")).map(|l| l.trim().to_string()).filter(|l| !l.is_empty()).collect();
+            block.lines().take_while(|l| l.starts_with("      ")).map(|l| l.trim().to_string()).filter(|l| !l.is_empty()).collect();
 
         let root = include_str!("../../Cargo.toml");
         let members = root.lines().find_map(|l| l.strip_prefix("members = [")).expect("the root Cargo.toml lists its members on one line");

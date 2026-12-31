@@ -1,5 +1,5 @@
 # The full gate: the xtask tests, including the one that keeps this file's
-# `full-gate` paths list in step with FULL_CI_PATHS and the workspace members'
+# `push` paths list in step with FULL_CI_PATHS and the workspace members'
 # manifests. build.yml builds the package and runs the app's own crates;
 # this file only guards the gate itself.
 name: ci
@@ -7,6 +7,20 @@ name: ci
 on:
   push:
     branches: [main]
+    # The paths that force the full gate (kept in step by
+    # xtask::affected::ci_full_gate_paths_match_full_ci_paths).
+    paths: |
+      Cargo.toml
+      Cargo.lock
+      rust-toolchain
+      rust-toolchain.toml
+      clippy.toml
+      .config/nextest.toml
+      .github/workflows/ci.yml
+      .cargo/*
+      xtask/*
+      crates/*/Cargo.toml
+      apps/*/Cargo.toml
   workflow_dispatch:
 
 permissions:
@@ -25,20 +39,6 @@ jobs:
     runs-on: ubuntu-latest
     container: debian:trixie
     timeout-minutes: 30
-    # The paths that force the full gate (kept in step by
-    # xtask::affected::ci_full_gate_paths_match_full_ci_paths).
-    paths: |
-        Cargo.toml
-        Cargo.lock
-        rust-toolchain
-        rust-toolchain.toml
-        clippy.toml
-        .config/nextest.toml
-        .github/workflows/ci.yml
-        .cargo/*
-        xtask/*
-        crates/*/Cargo.toml
-        apps/*/Cargo.toml
     steps:
       - name: System packages
         run: |
