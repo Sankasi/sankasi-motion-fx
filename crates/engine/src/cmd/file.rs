@@ -177,8 +177,15 @@ fn save(s: &mut Session, p: &Value) -> Result<Value> {
 }
 
 fn save_as(s: &mut Session, p: &Value) -> Result<Value> {
-    let path = str_p(p, "path").ok_or_else(|| bad("file.saveAs", "missing `path`"))?;
-    save_to(s, path, false)
+    let mut path = str_p(p, "path").ok_or_else(|| bad("file.saveAs", "missing `path`"))?.to_string();
+    // A name with no extension (the save dialog appends `.ecproj` itself, so a caller
+    // driving the dialog types the base name only) is saved as `<name>.ecproj`, so the file
+    // lands where the name suggests instead of extensionless. A name with any extension
+    // (`.ecproj`, `.ecprojx`, `.xml`, or a movie name like `final.mp4`) is kept as given.
+    if std::path::Path::new(&path).extension().is_none_or(|e| e.is_empty()) {
+        path.push_str(".ecproj");
+    }
+    save_to(s, &path, false)
 }
 
 fn increment_save(s: &mut Session, _: &Value) -> Result<Value> {

@@ -537,6 +537,21 @@ fn selecting_a_mask_selects_its_points() {
     assert_eq!(s.state.selected_vertices.len(), 0, "an empty Path has no points");
 }
 
+/// Save As with a base name only (as typed in the save dialog) writes `<name>.ecproj`,
+/// and the returned path names the file that was written.
+#[test]
+fn save_as_without_extension_writes_ecproj() {
+    let mut s = demo();
+    let dir = std::env::temp_dir().join(format!("ec-test-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let base = dir.join("journey").to_string_lossy().to_string();
+    let r = s.execute("file.saveAs", json!({"path": base})).unwrap();
+    assert_eq!(r["path"], dir.join("journey.ecproj").to_string_lossy().to_string());
+    assert!(dir.join("journey.ecproj").is_file());
+    assert!(!dir.join("journey").exists());
+    let _ = std::fs::remove_dir_all(dir);
+}
+
 #[test]
 fn save_and_open_roundtrip() {
     let mut s = demo();
