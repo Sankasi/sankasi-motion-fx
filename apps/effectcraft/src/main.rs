@@ -415,8 +415,9 @@ fn run_desktop(reporter: &exit_monitor::Shutdown, arguments: &[std::ffi::OsStrin
     // feed the compatibility report.
     effectcraft_engine::logging::install();
     effectcraft_engine::logging::install_panic_hook();
-    // A Nightly session never inherits the stable control port: its profile is driven by the Launcher.
-    let env_port = if stable_services() { std::env::var("EFFECTCRAFT_CONTROL_PORT") } else { Err(std::env::VarError::NotPresent) };
+    // The control port from the environment is read for every launch: the
+    // `--control` flag already works regardless of the launch channel.
+    let env_port = std::env::var("EFFECTCRAFT_CONTROL_PORT");
     let Args { control_port, files, demo, home } = match parse_args(arguments.iter().map(|a| a.to_string_lossy().into_owned()), env_port) {
         Ok(Some(args)) => args,
         Ok(None) => {
