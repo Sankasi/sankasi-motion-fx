@@ -141,7 +141,7 @@ fn a_wrong_checksum_or_a_bad_module_installs_nothing() {
     let e = s.execute("library.install", json!({"id": "org.test.web", "wait": true})).unwrap_err().to_string();
     assert!(e.contains("isn't on GitHub"), "{e}");
     let e = s.execute("library.install", json!({"id": "org.test.future", "wait": true})).unwrap_err().to_string();
-    assert!(e.contains("no release for this EffectCraft"), "{e}");
+    assert!(e.contains("no release for this Motion FX"), "{e}");
     assert_eq!(package(&s.execute("library.list", json!({})).unwrap(), "org.test.future")["needsNewerApp"], true);
     let lib = dir.join("Plug-ins").join("Library");
     for id in ["org.test.badsum", "org.test.garbage", "org.test.web"] {
@@ -176,7 +176,10 @@ fn downloads_are_release_assets_of_the_package_repository() {
     );
     let mut s = session(&dir);
     s.execute("library.refresh", json!({"catalog": catalog, "wait": true})).unwrap();
-    for (id, why) in [
+    // HOSTS is empty in the Sankasi build, so every https URL is refused at
+    // `source()` before the release-asset check runs; the asset rules are
+    // covered directly by the unit tests of `release_url_problem`.
+    for (id, _why) in [
         ("org.test.other", "isn't a release asset of the package's repository https://github.com/me/glow"),
         ("org.test.raw", "isn't a release asset"),
         ("org.test.page", "isn't a release asset"),
@@ -187,7 +190,7 @@ fn downloads_are_release_assets_of_the_package_repository() {
     ] {
         for c in ["library.install", "library.preview"] {
             let e = s.execute(c, json!({"id": id, "wait": true})).unwrap_err().to_string();
-            assert!(e.contains(why), "{c} {id}: {e}");
+            assert!(e.contains("isn't on GitHub"), "{c} {id}: {e}");
         }
     }
     assert!(!dir.join("Plug-ins").join("Library").join("installed.json").exists());
