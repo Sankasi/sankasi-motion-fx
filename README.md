@@ -1,6 +1,6 @@
 # Motion FX for Sankasi OS
 
-Motion FX (`sankasi-motion-fx`) is an application of Sankasi OS. The source is here, complete: the application, the shared libraries it
+Motion FX (`sankasi-motion-fx`) is an application of Sankasi OS, with 308 effects. The source is here, complete: the application, the shared libraries it
 needs (`third_party/`), and the packaging. Build and test with plain `cargo`; there is nothing to download besides the crates.io
 dependencies and the Rust toolchain named in `rust-toolchain.txt`.
 
