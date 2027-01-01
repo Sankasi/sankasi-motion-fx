@@ -308,7 +308,7 @@ fn photocraft_bad_metadata_and_missing_layer_pixels_report_errors() {
     let pool = effectcraft_media::MediaPool::new();
     assert!(pool.frame_at(&f, effectcraft_time::Tick::ZERO).unwrap_err().to_string().contains("no saved pixels"));
     f.layer.as_mut().unwrap().index = 99;
-    assert!(pool.frame_at(&f, effectcraft_time::Tick::ZERO).unwrap_err().to_string().contains("no PhotoCraft layer"));
+    assert!(pool.frame_at(&f, effectcraft_time::Tick::ZERO).unwrap_err().to_string().contains("no Photo Editor layer"));
     std::fs::remove_file(path).unwrap();
 }
 

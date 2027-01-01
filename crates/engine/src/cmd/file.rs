@@ -182,7 +182,9 @@ fn save_as(s: &mut Session, p: &Value) -> Result<Value> {
     // driving the dialog types the base name only) is saved as `<name>.ecproj`, so the file
     // lands where the name suggests instead of extensionless. A name with any extension
     // (`.ecproj`, `.ecprojx`, `.xml`, or a movie name like `final.mp4`) is kept as given.
-    if std::path::Path::new(&path).extension().is_none_or(|e| e.is_empty()) {
+    // A symlink is kept as given too: it names the file at the end of its chain.
+    let is_link = std::fs::symlink_metadata(&path).is_ok_and(|m| m.file_type().is_symlink());
+    if !is_link && std::path::Path::new(&path).extension().is_none_or(|e| e.is_empty()) {
         path.push_str(".ecproj");
     }
     save_to(s, &path, false)

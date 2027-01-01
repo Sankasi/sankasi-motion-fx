@@ -1370,9 +1370,10 @@ mod tests {
     }
 
     #[test]
-    fn only_github_https_and_local_catalog_files_are_fetched() {
-        assert!(matches!(source("https://github.com/a/b/releases/download/v1/x.wasm", Some(CATALOG_URL)), Ok(Source::Https(_))));
-        assert!(matches!(source("https://GitHub.com/a", Some(CATALOG_URL)), Ok(Source::Https(_))));
+    fn only_local_catalog_files_are_fetched() {
+        // No download hosts in the Sankasi build: https URLs are refused, local files only.
+        assert!(source("https://github.com/a/b/releases/download/v1/x.wasm", Some(CATALOG_URL)).is_err());
+        assert!(source("https://GitHub.com/a", Some(CATALOG_URL)).is_err());
         for no in [
             "http://github.com/a",
             "https://example.com/x.wasm",

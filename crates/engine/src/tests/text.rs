@@ -196,7 +196,7 @@ fn disabled_source_expression_warning_is_limited_to_cursor_preset() {
     );
     let source_text = s.active_comp().unwrap().layers[0].props.prop("text/sourceText").unwrap();
     let expression = source_text.expr.as_ref().unwrap();
-    assert!(expression.text.starts_with("/* EffectCraft typewriter cursor animators="));
+    assert!(expression.text.starts_with("/* Motion FX typewriter cursor animators="));
     assert!(expression.text.contains("eval(\"value\")"));
     assert!(!expression.enabled);
 }
@@ -211,7 +211,7 @@ fn cursor_preset_composes_user_expression_and_adds_animators_each_time() {
     s.execute("layer.applyTextPreset", json!({"layer": t, "preset": "typewriterCursor"})).unwrap();
     let layer = &s.active_comp().unwrap().layers[0];
     let expression = &layer.props.prop("text/sourceText").unwrap().expr.as_ref().unwrap().text;
-    assert!(expression.starts_with("/* EffectCraft typewriter cursor animators="), "{expression}");
+    assert!(expression.starts_with("/* Motion FX typewriter cursor animators="), "{expression}");
     assert!(expression.contains("source=76616c7565202b20222122"), "{expression}");
     assert!(expression.contains("eval(\"__add(value,"), "{expression}");
     assert!(expression.contains("__cursorSourceValue.__isTextStyle"), "{expression}");
