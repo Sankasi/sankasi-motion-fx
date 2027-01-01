@@ -260,6 +260,7 @@ pub fn command_specs() -> &'static [CommandSpec] {
         v.extend(align::specs());
         v.extend(content_fill::specs());
         v.extend(crate::storage::specs());
+        v.extend(crate::system::library::specs());
         v.extend(crate::learn::specs());
         v.extend(crate::templates::specs());
         v.extend(crate::preview::specs());

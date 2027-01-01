@@ -165,7 +165,7 @@ fn a_closed_app_follows_the_closed_app_choice() {
     assert!(agent.join("in.ecproj").exists());
     // A tool that needs the window says there is none.
     let e = b.control("ui.inspect", json!({})).unwrap_err().to_string();
-    assert!(e.contains("needs the open EffectCraft window"), "{e}");
+    assert!(e.contains("needs the open Motion FX window"), "{e}");
 }
 
 #[test]
