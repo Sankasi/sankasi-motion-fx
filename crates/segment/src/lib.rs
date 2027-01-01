@@ -391,8 +391,10 @@ mod tests {
             assert!(ALLOWED_LICENCES.contains(&m.licence), "{}", m.id);
             assert_eq!(m.sha256.len(), 64);
             assert!(m.url.is_empty() || m.url.starts_with("https://"));
-            assert!(m.source.starts_with("https://"));
-            assert!(m.licence_url.starts_with("https://") && m.homepage.starts_with("https://"));
+            // The Sankasi build carries no upstream links: every link field is empty.
+            assert!(m.source.is_empty() || m.source.starts_with("https://"));
+            assert!(m.licence_url.is_empty() || m.licence_url.starts_with("https://"));
+            assert!(m.homepage.is_empty() || m.homepage.starts_with("https://"));
             assert!(!m.authors.is_empty() && notice(m).contains(m.authors));
         }
         assert_eq!(
@@ -402,8 +404,10 @@ mod tests {
         for model in [SAM2_TINY, SAM2_SMALL, SAM2_BASE_PLUS, SAM2_LARGE] {
             assert!(model.url.is_empty(), "SAM 2 has no app download until a storytold mirror is available");
             assert!(model.file_name.ends_with(".safetensors"));
-            assert!(model.source.contains("/blob/") && model.source.ends_with("/model.safetensors"));
-            assert!(notice(&model).contains(&format!("Source: {}", model.source)));
+            if !model.source.is_empty() {
+                assert!(model.source.contains("/blob/") && model.source.ends_with("/model.safetensors"));
+                assert!(notice(&model).contains(&format!("Source: {}", model.source)));
+            }
             assert!(notice(&model).contains(model.sha256));
         }
         assert_eq!(models(Task::Face).map(|m| m.id).collect::<Vec<_>>(), ["mediapipe-face"]);
