@@ -1130,8 +1130,6 @@ const SIMPLIFIED_CHINESE: &[(&str, &str, &str)] = &[
     ("help.systemReport", "System Compatibility Report...", "系统兼容性报告..."),
     ("help.enableLogging", "Enable Logging", "启用日志记录"),
     ("help.revealLogFile", "Reveal Logging File", "显示日志记录文件"),
-    ("help.reportIssue", "Provide Feedback...", "提供反馈..."),
-    ("help.appPage", "Motion FX Home Page", "Motion FX 主页"),
     ("file.openDemoProject", "Open Demo Project", "打开示例项目"),
 ];
 
@@ -1757,8 +1755,6 @@ const SWEDISH: &[(&str, &str, &str)] = &[
     ("help.systemReport", "System Compatibility Report...", "Systemkompatibilitetsrapport..."),
     ("help.enableLogging", "Enable Logging", "Aktivera loggning"),
     ("help.revealLogFile", "Reveal Logging File", "Visa loggfil"),
-    ("help.reportIssue", "Provide Feedback...", "Ge återkoppling..."),
-    ("help.appPage", "Motion FX Home Page", "Motion FXs startsida"),
     ("file.openDemoProject", "Open Demo Project", "Öppna demoprojekt"),
     ("", "Recent Script Files", "Senaste skriptfiler"),
     ("layer.newPrimitive", "3D Primitive...", "3D-primitiv..."),
@@ -2394,8 +2390,6 @@ const TRADITIONAL_CHINESE: &[(&str, &str, &str)] = &[
     ("help.systemReport", "System Compatibility Report...", "系統相容性報告..."),
     ("help.enableLogging", "Enable Logging", "啟用日誌記錄"),
     ("help.revealLogFile", "Reveal Logging File", "顯示日誌檔案"),
-    ("help.reportIssue", "Provide Feedback...", "提供意見..."),
-    ("help.appPage", "Motion FX Home Page", "Motion FX 首頁"),
     ("file.openDemoProject", "Open Demo Project", "開啟範例專案"),
 ];
 
@@ -3024,8 +3018,6 @@ const JAPANESE: &[(&str, &str, &str)] = &[
     ("help.systemReport", "System Compatibility Report...", "システム互換性レポート..."),
     ("help.enableLogging", "Enable Logging", "ログ記録を有効化"),
     ("help.revealLogFile", "Reveal Logging File", "ログファイルを表示"),
-    ("help.reportIssue", "Provide Feedback...", "フィードバックを送信..."),
-    ("help.appPage", "Motion FX Home Page", "Motion FXホームページ"),
     ("file.openDemoProject", "Open Demo Project", "デモプロジェクトを開く"),
 ];
 
@@ -3657,8 +3649,6 @@ const UKRAINIAN: &[(&str, &str, &str)] = &[
     ("help.systemReport", "System Compatibility Report...", "Звіт про сумісність системи..."),
     ("help.enableLogging", "Enable Logging", "Увімкнути журналювання"),
     ("help.revealLogFile", "Reveal Logging File", "Показати файл журналу"),
-    ("help.reportIssue", "Provide Feedback...", "Надіслати відгук..."),
-    ("help.appPage", "Motion FX Home Page", "Домашня сторінка Motion FX"),
     ("file.openDemoProject", "Open Demo Project", "Відкрити демонстраційний проєкт"),
 ];
 
@@ -4291,8 +4281,6 @@ const SPANISH: &[(&str, &str, &str)] = &[
     ("help.systemReport", "System Compatibility Report...", "Informe de compatibilidad del sistema..."),
     ("help.enableLogging", "Enable Logging", "Habilitar registro"),
     ("help.revealLogFile", "Reveal Logging File", "Mostrar archivo de registro"),
-    ("help.reportIssue", "Provide Feedback...", "Enviar comentarios..."),
-    ("help.appPage", "Motion FX Home Page", "Página de inicio de Motion FX"),
     ("file.openDemoProject", "Open Demo Project", "Abrir proyecto de demostración"),
 ];
 
@@ -4923,8 +4911,6 @@ const PORTUGUESE: &[(&str, &str, &str)] = &[
     ("help.systemReport", "System Compatibility Report...", "Relatório de compatibilidade do sistema..."),
     ("help.enableLogging", "Enable Logging", "Ativar registro em log"),
     ("help.revealLogFile", "Reveal Logging File", "Revelar arquivo de log"),
-    ("help.reportIssue", "Provide Feedback...", "Enviar comentários..."),
-    ("help.appPage", "Motion FX Home Page", "Página inicial do Motion FX"),
     ("file.openDemoProject", "Open Demo Project", "Abrir projeto de demonstração"),
 ];
 
@@ -5557,8 +5543,6 @@ const RUSSIAN: &[(&str, &str, &str)] = &[
     ("help.systemReport", "System Compatibility Report...", "Отчет о совместимости системы..."),
     ("help.enableLogging", "Enable Logging", "Включить ведение журнала"),
     ("help.revealLogFile", "Reveal Logging File", "Показать файл журнала"),
-    ("help.reportIssue", "Provide Feedback...", "Оставить отзыв..."),
-    ("help.appPage", "Motion FX Home Page", "Главная страница Motion FX"),
     ("file.openDemoProject", "Open Demo Project", "Открыть демонстрационный проект"),
 ];
 
@@ -6189,8 +6173,6 @@ const FRENCH: &[(&str, &str, &str)] = &[
     ("help.systemReport", "System Compatibility Report...", "Rapport de compatibilité du système..."),
     ("help.enableLogging", "Enable Logging", "Activer la journalisation"),
     ("help.revealLogFile", "Reveal Logging File", "Révéler le fichier journal"),
-    ("help.reportIssue", "Provide Feedback...", "Envoyer des commentaires..."),
-    ("help.appPage", "Motion FX Home Page", "Page d’accueil Motion FX"),
     ("file.openDemoProject", "Open Demo Project", "Ouvrir le projet de démonstration"),
 ];
 
@@ -6821,8 +6803,6 @@ const GERMAN: &[(&str, &str, &str)] = &[
     ("help.systemReport", "System Compatibility Report...", "Bericht zur Systemkompatibilität..."),
     ("help.enableLogging", "Enable Logging", "Protokollierung aktivieren"),
     ("help.revealLogFile", "Reveal Logging File", "Protokolldatei anzeigen"),
-    ("help.reportIssue", "Provide Feedback...", "Feedback senden..."),
-    ("help.appPage", "Motion FX Home Page", "Motion FX-Startseite"),
     ("file.openDemoProject", "Open Demo Project", "Demoprojekt öffnen"),
 ];
 
@@ -7450,8 +7430,6 @@ const POLISH: &[(&str, &str, &str)] = &[
     ("help.systemReport", "System Compatibility Report...", "Raport zgodności systemu..."),
     ("help.enableLogging", "Enable Logging", "Włącz rejestrowanie"),
     ("help.revealLogFile", "Reveal Logging File", "Pokaż plik dziennika"),
-    ("help.reportIssue", "Provide Feedback...", "Prześlij opinię..."),
-    ("help.appPage", "Motion FX Home Page", "Strona główna Motion FX"),
     ("file.openDemoProject", "Open Demo Project", "Otwórz projekt demonstracyjny"),
     ("", "Recent Script Files", "Ostatnie pliki skryptów"),
     ("layer.newPrimitive", "3D Primitive...", "Bryła podstawowa 3D..."),
@@ -8083,8 +8061,6 @@ const CZECH: &[(&str, &str, &str)] = &[
     ("help.systemReport", "System Compatibility Report...", "Zpráva o kompatibilitě systému..."),
     ("help.enableLogging", "Enable Logging", "Povolit protokolování"),
     ("help.revealLogFile", "Reveal Logging File", "Zobrazit soubor protokolu"),
-    ("help.reportIssue", "Provide Feedback...", "Poskytnout zpětnou vazbu..."),
-    ("help.appPage", "Motion FX Home Page", "Domovská stránka Motion FX"),
     ("file.openDemoProject", "Open Demo Project", "Otevřít ukázkový projekt"),
 ];
 
@@ -8717,8 +8693,6 @@ const GEORGIAN: &[(&str, &str, &str)] = &[
     ("help.systemReport", "System Compatibility Report...", "სისტემის თავსებადობის ანგარიში..."),
     ("help.enableLogging", "Enable Logging", "ჟურნალის ჩართვა"),
     ("help.revealLogFile", "Reveal Logging File", "ჟურნალის ფაილის ჩვენება"),
-    ("help.reportIssue", "Provide Feedback...", "გამოხმაურების გაგზავნა..."),
-    ("help.appPage", "Motion FX Home Page", "Motion FX-ის საწყისი გვერდი"),
     ("file.openDemoProject", "Open Demo Project", "სადემონსტრაციო პროექტის გახსნა"),
 ];
 

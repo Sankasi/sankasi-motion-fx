@@ -933,10 +933,6 @@ const JAPANESE: &[(&str, &str)] = &[
     ),
     ("Roto Brush", "ロトブラシ"),
     ("Segmentation Model", "セグメンテーションモデル"),
-    (
-        "Roto Brush 2.0 and 3.0 use the model chosen here (Version 1.0 always uses the classic engine). Models are open source, downloaded only when you ask, and checked against their published SHA-256.",
-        "ロトブラシ2.0と3.0はここで選んだモデルを使用します（バージョン1.0は常に従来のエンジンを使用します）。モデルはオープンソースで、要求したときだけダウンロードされ、公開されているSHA-256と照合されます。",
-    ),
     ("Face Tracking", "フェイストラッキング"),
     ("Face Model", "フェイスモデル"),
     (
@@ -2072,10 +2068,6 @@ const SIMPLIFIED_CHINESE: &[(&str, &str)] = &[
     ),
     ("Roto Brush", "Roto 笔刷"),
     ("Segmentation Model", "分割模型"),
-    (
-        "Roto Brush 2.0 and 3.0 use the model chosen here (Version 1.0 always uses the classic engine). Models are open source, downloaded only when you ask, and checked against their published SHA-256.",
-        "Roto 笔刷 2.0 和 3.0 使用此处选择的模型（1.0 版始终使用经典引擎）。模型均为开源，仅在你请求时下载，并会根据其公布的 SHA-256 进行校验。",
-    ),
     ("Face Tracking", "面部跟踪"),
     ("Face Model", "面部模型"),
     (
@@ -3200,10 +3192,6 @@ const SWEDISH: &[(&str, &str)] = &[
     ),
     ("Roto Brush", "Rotopensel"),
     ("Segmentation Model", "Segmenteringsmodell"),
-    (
-        "Roto Brush 2.0 and 3.0 use the model chosen here (Version 1.0 always uses the classic engine). Models are open source, downloaded only when you ask, and checked against their published SHA-256.",
-        "Rotopensel 2.0 och 3.0 använder modellen som väljs här (version 1.0 använder alltid den klassiska motorn). Modellerna är öppen källkod, laddas bara ned när du ber om det och kontrolleras mot sin publicerade SHA-256.",
-    ),
     ("Face Tracking", "Ansiktsspårning"),
     ("Face Model", "Ansiktsmodell"),
     (
@@ -4600,10 +4588,6 @@ const TRADITIONAL_CHINESE: &[(&str, &str)] = &[
     ),
     ("Roto Brush", "Roto 筆刷"),
     ("Segmentation Model", "分割模型"),
-    (
-        "Roto Brush 2.0 and 3.0 use the model chosen here (Version 1.0 always uses the classic engine). Models are open source, downloaded only when you ask, and checked against their published SHA-256.",
-        "Roto 筆刷 2.0 和 3.0 使用此處選擇的模型（1.0 版一律使用經典引擎）。模型皆為開放原始碼，僅在你要求時下載，並會依其公布的 SHA-256 進行驗證。",
-    ),
     ("Face Tracking", "臉部追蹤"),
     ("Face Model", "臉部模型"),
     (
@@ -6155,10 +6139,6 @@ const PORTUGUESE: &[(&str, &str)] = &[
     ("Report Missing Frames", "Relatar quadros ausentes"),
     ("Reset Keyboard Shortcuts", "Redefinir atalhos de teclado"),
     ("Reset Settings", "Redefinir configurações"),
-    (
-        "Roto Brush 2.0 and 3.0 use the model chosen here (Version 1.0 always uses the classic engine). Models are open source, downloaded only when you ask, and checked against their published SHA-256.",
-        "Roto Brush 2.0 e 3.0 usam o modelo escolhido aqui (a versão 1.0 sempre usa o mecanismo clássico). Os modelos são de código aberto, baixados somente quando você solicita, e verificados com o SHA-256 publicado.",
-    ),
     ("Safe Margins", "Margens de segurança"),
     ("Save Every", "Salvar a cada"),
     ("Save Now", "Salvar agora"),
@@ -7085,10 +7065,6 @@ const POLISH: &[(&str, &str)] = &[
     ),
     ("Roto Brush", "Pędzel Roto"),
     ("Segmentation Model", "Model segmentacji"),
-    (
-        "Roto Brush 2.0 and 3.0 use the model chosen here (Version 1.0 always uses the classic engine). Models are open source, downloaded only when you ask, and checked against their published SHA-256.",
-        "Pędzel Roto 2.0 i 3.0 używa wybranego tu modelu (wersja 1.0 zawsze używa klasycznego silnika). Modele są open source, pobierane tylko na Twoje żądanie i sprawdzane z opublikowanym SHA-256.",
-    ),
     ("Face Tracking", "Śledzenie twarzy"),
     ("Face Model", "Model twarzy"),
     (
@@ -9003,10 +8979,6 @@ const GEORGIAN: &[(&str, &str)] = &[
     ),
     ("Roto Brush", "როტო-ფუნჯი"),
     ("Segmentation Model", "სეგმენტაციის მოდელი"),
-    (
-        "Roto Brush 2.0 and 3.0 use the model chosen here (Version 1.0 always uses the classic engine). Models are open source, downloaded only when you ask, and checked against their published SHA-256.",
-        "როტო-ფუნჯი 2.0 და 3.0 აქ არჩეულ მოდელს იყენებს (ვერსია 1.0 ყოველთვის კლასიკურ ძრავას იყენებს). მოდელები ღია კოდისაა, ჩამოიტვირთება მხოლოდ თქვენი მოთხოვნით და მოწმდება გამოქვეყნებული SHA-256-ით.",
-    ),
     ("Face Tracking", "სახის ტრეკინგი"),
     ("Face Model", "სახის მოდელი"),
     (
@@ -10310,10 +10282,6 @@ const FRENCH: &[(&str, &str)] = &[
     ),
     ("Roto Brush", "Roto Brush"),
     ("Segmentation Model", "Modèle de segmentation"),
-    (
-        "Roto Brush 2.0 and 3.0 use the model chosen here (Version 1.0 always uses the classic engine). Models are open source, downloaded only when you ask, and checked against their published SHA-256.",
-        "Roto Brush 2.0 et 3.0 utilisent le modèle choisi ici (la version 1.0 utilise toujours le moteur classique). Les modèles sont open source, ne sont téléchargés que sur votre demande et sont vérifiés d’après leur empreinte SHA-256 publiée.",
-    ),
     ("Face Tracking", "Suivi du visage"),
     ("Face Model", "Modèle de visage"),
     (
