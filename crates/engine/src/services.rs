@@ -380,4 +380,24 @@ mod tests {
         assert!(FsServices.read_file_bounded(&p, 3).is_err());
         let _ = std::fs::remove_file(f);
     }
+
+    /// A project save writes beside the old file and renames it over, so a crash or a full
+    /// disk mid-save leaves the previous file whole; a failed save leaves no temp file.
+    #[test]
+    fn fs_services_write_project_replaces_whole_file() {
+        let dir = std::env::temp_dir().join(format!("ec-services-save-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let f = dir.join("project.ecproj");
+        std::fs::write(&f, b"old project").unwrap();
+        let p = f.to_string_lossy().to_string();
+        FsServices.write_project(&p, b"new project").unwrap();
+        assert_eq!(std::fs::read(&f).unwrap(), b"new project");
+        // A save into a folder that does not exist fails without touching the old file.
+        let missing = dir.join("no-such-folder").join("project.ecproj");
+        assert!(FsServices.write_project(&missing.to_string_lossy(), b"newer").is_err());
+        assert_eq!(std::fs::read(&f).unwrap(), b"new project");
+        let leftovers: Vec<_> = std::fs::read_dir(&dir).unwrap().filter_map(|e| e.ok()).map(|e| e.file_name().to_string_lossy().into_owned()).collect();
+        assert_eq!(leftovers, ["project.ecproj"], "no temp file left behind: {leftovers:?}");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 }

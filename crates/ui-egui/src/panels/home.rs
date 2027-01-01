@@ -547,8 +547,6 @@ mod tests {
             "home.file.open",
             "home.app.newComp",
             "home.file.openDemoProject",
-            "home.help.discord",
-            "home.help.github",
             "home.recent.0",
             "home.filter",
             "home.file.import",
