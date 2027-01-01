@@ -56,8 +56,10 @@ pub const fn name_for(identity: LaunchIdentity) -> &'static str {
 /// Whether features that belong to a stable installation (the updater, the control channel, agent
 /// automation) may run. A Nightly session is managed by ArtCraft Launcher.
 pub const fn stable_services_for(identity: LaunchIdentity) -> bool {
-    let _ = identity;
-    false // Sankasi: updates come through the Sankasi Store; no upstream agent or update service
+    // Sankasi: updates come through the Sankasi Store, so no upstream update
+    // service runs; the control channel and agents still belong to a stable
+    // launch, and a Nightly session is managed by its launcher.
+    matches!(identity, LaunchIdentity::Stable)
 }
 
 pub fn stable_services_allowed() -> bool {

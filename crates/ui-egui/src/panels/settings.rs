@@ -1415,7 +1415,8 @@ mod tests {
         for id in ["sam2.1-hiera-tiny", "sam2.1-hiera-small", "sam2.1-hiera-base-plus", "sam2.1-hiera-large"] {
             assert!(app.auto.find(&format!("settings.roto.download.{id}")).is_none());
             assert!(app.auto.find(&format!("settings.roto.install.{id}")).is_some());
-            assert_eq!(app.auto.find(&format!("settings.roto.source.{id}")).unwrap().label, "model.safetensors");
+            // No upstream source links in the Sankasi build, so no source link is shown.
+            assert!(app.auto.find(&format!("settings.roto.source.{id}")).is_none());
         }
         assert!(actions.is_empty());
     }
